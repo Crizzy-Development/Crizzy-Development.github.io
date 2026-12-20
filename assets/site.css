@@ -107,7 +107,7 @@ a:hover { color:var(--slate); }
 }
 .app-inkfall {
   --app-bg:#130c06; --app-text:#ece3d4;
-  --app-bg:oklch(16% .015 60); --app-text:oklch(92% .02 85); --app-muted:oklch(78% .03 80); --app-accent:oklch(60.5% .13 70); --app-card:oklch(20% .02 60); --app-border:oklch(25% .02 60); --app-on-accent:oklch(12% .01 60);
+  --app-bg:oklch(16% .015 60); --app-text:oklch(92% .02 85); --app-muted:oklch(78% .03 80); --app-accent:oklch(58% .14 150); --app-card:oklch(20% .02 60); --app-border:oklch(25% .02 60); --app-on-accent:oklch(10% .01 60);
   --app-serif:Fraunces,Georgia,serif; --app-sans:"Public Sans",system-ui,sans-serif;
 }
 @font-face { font-family:Fraunces; src:url(/assets/apps/inkfall/Fraunces-latin-opsz.woff2) format("woff2"); font-weight:100 900; font-display:swap; }
