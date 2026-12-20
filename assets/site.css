@@ -48,7 +48,6 @@ a:hover { color:var(--slate); }
 .site-footer .wrap { padding-top:48px; padding-bottom:48px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:24px; }
 .site-footer nav { display:flex; flex-wrap:wrap; gap:8px 24px; font-size:14px; }
 .site-footer nav a { padding:4px 0; }
-.site-footer .small-links { flex:1 0 100%; padding-top:20px; border-top:1px solid #3B6175; font-size:13px; }
 .site-footer p { font-size:13px; color:var(--mist); }
 
 /* Homepage */
