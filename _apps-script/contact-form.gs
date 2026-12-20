@@ -1,6 +1,12 @@
 /**
  * Receives the fortytoone.ca contact form and emails it to Richard.
  *
+ * It lives in the Apps Script project "Forty To One Site" (richard@fortytoone.ca),
+ * as the file ContactForm.gs. Paste any change to this copy into that file too.
+ *
+ * All files in one Apps Script project share one doGet() and one doPost(). A second
+ * web script for the site needs its own project, or a change here to tell requests apart.
+ *
  * Deploy: script.google.com > New project > paste this in. Then Deploy >
  * New deployment > Web app, Execute as: Me, Who has access: Anyone. Put the
  * /exec URL in contact_form_url in _config.yml.

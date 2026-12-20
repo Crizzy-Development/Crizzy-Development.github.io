@@ -69,7 +69,8 @@ published listing points at; add a new one and leave the old one in place.
 GitHub Pages cannot send email, so the form posts to a Google Apps Script. Its address is
 `contact_form_url` in `_config.yml`; while that is empty the homepage shows an email button
 instead. The script and the steps to deploy it are in `_apps-script/contact-form.gs`, which is
-not published with the site.
+not published with the site. The running copy is the file `ContactForm.gs` in the Apps Script
+project "Forty To One Site", under richard@fortytoone.ca; keep the two the same.
 
 ## Publishing
 
