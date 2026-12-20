@@ -1,0 +1,15 @@
+title: Forty to One
+description: Product leadership, app building, and small private-by-default apps. Decades of product experience, boiled down to what matters.
+url: https://fortytoone.ca
+email: richard@fortytoone.ca
+
+# The /exec address of the contact form's Apps Script (_apps-script/contact-form.gs).
+# While this is empty, the homepage shows an email button in place of the form.
+contact_form_url: ""
+
+plugins:
+  - jekyll-sitemap
+
+exclude:
+  - README.md
+  - CLAUDE.md

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+{% assign app = site.data.apps[page.app] %}{% assign page_title = page.title %}{% assign page_description = page.description %}{% include head.html %}
+</head>
+<body class="app-{{ page.app }}">
+<a class="skip" href="#main">Skip to content</a>
+{% include app-header.html %}
+<main id="main">
+{{ content }}
+<section class="wrap app-links">
+  <a class="card" href="/apps/{{ page.app }}/privacy/">
+    <h2>Privacy policy</h2>
+    <p>{{ page.privacy_blurb }}</p>
+  </a>
+  <a class="card" href="/apps/{{ page.app }}/support/">
+    <h2>Support and FAQ</h2>
+    <p>{{ page.support_blurb }}</p>
+  </a>
+  <p>Help with {{ app.name }}: <a href="mailto:{{ app.support_email }}">{{ app.support_email }}</a> · Everything else: <a href="mailto:{{ app.email }}">{{ app.email }}</a></p>
+</section>
+</main>
+{% include app-footer.html %}
+</body>
+</html>
