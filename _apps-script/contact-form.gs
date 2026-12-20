@@ -44,6 +44,11 @@ function doPost(e) {
   }
 }
 
+// Opening the /exec address in a browser shows this, to confirm the script is running.
+function doGet() {
+  return ContentService.createTextOutput('The Forty to One contact form script is running.');
+}
+
 function oneLine(value) {
   return String(value || '').replace(/\s+/g, ' ').trim();
 }
