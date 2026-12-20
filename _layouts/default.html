@@ -1,19 +1,21 @@
 <!doctype html>
 <html lang="en">
 <head>
-{% assign page_title = page.title %}{% assign page_description = page.description %}{% include head.html %}
+{% assign page_title = page.title %}
+{% assign page_description = page.description %}
+{% include head.html %}
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="wrap">
+  <div class="page-width">
     <a href="/" aria-label="Forty to One home"><img src="/assets/logos/wordmark-light.svg" alt="Forty to One" width="169" height="32"></a>
     <nav aria-label="Main">
       <a href="/#consulting">Consulting</a>
       <a href="/#building">Building</a>
-      <a href="/#our-apps">Apps</a>
-      <a href="/#name">Our name</a>
-      <a class="btn" href="/#contact">Start a conversation</a>
+      <a href="/#apps">Apps</a>
+      <a href="/#our-name">Our name</a>
+      <a class="button" href="/#contact">Start a conversation</a>
     </nav>
   </div>
 </header>

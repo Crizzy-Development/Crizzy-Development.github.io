@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+{% assign app = site.data.apps[page.app] %}
+{% capture page_title %}{{ app.name }}: {{ page.title }}{% endcapture %}
+{% assign page_description = page.description %}
+{% include head.html %}
+</head>
+<body class="app-{{ page.app }}">
+<a class="skip-link" href="#main">Skip to content</a>
+{% include app-header.html %}
+<main id="main">
+<div class="document-header">
+  <div class="document-width">
+    <p class="eyebrow">{{ app.name }}</p>
+    <h1>{{ page.title }}</h1>
+    {% if page.policy_dates %}
+    <p class="document-dates">{{ page.policy_dates }} Applies to {{ app.name }} on Android and iOS.</p>
+    {% endif %}
+  </div>
+</div>
+<article class="document-text document-width">
+{{ content }}
+<p class="permanent-link">Permanent link: fortytoone.ca/apps/{{ page.app }}/{{ page.page_type }}/</p>
+</article>
+</main>
+{% include app-footer.html %}
+</body>
+</html>

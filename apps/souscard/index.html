@@ -3,44 +3,52 @@ layout: app
 app: souscard
 title: "SousCard: a private, offline recipe box for Android and iOS"
 description: SousCard is a private, offline digital recipe box for Android and iOS. Clip, scan or type recipes into clean cards that stay on your device.
-privacy_blurb: What SousCard does and does not do with your information, and how to turn its anonymous usage analytics off.
-support_blurb: Common questions, and how to reach a person.
-shots:
-  - { file: deck, label: Your recipe box }
-  - { file: carddetail, label: A recipe card }
-  - { file: cookmode, label: Cook Mode }
-  - { file: clip, label: Ways to add a recipe }
-  - { file: reviewedit, label: Checking an ingredient }
+privacy_summary: What SousCard does and does not do with your information, and how to turn its anonymous usage analytics off.
+support_summary: Common questions, and how to reach a person.
+screenshots:
+  - { file: recipe-box, label: Your recipe box }
+  - { file: recipe-card, label: A recipe card }
+  - { file: cook-mode, label: Cook Mode }
+  - { file: add-recipe, label: Ways to add a recipe }
+  - { file: edit-ingredient, label: Checking an ingredient }
   - { file: filters, label: Filters }
 ---
-<div class="wrap">
+<div class="page-width">
 <div class="app-panel">
   <section class="app-hero">
     <div>
-      <p class="label">{{ site.data.apps.souscard.status }}</p>
+      <p class="eyebrow">{{ site.data.apps.souscard.status }}</p>
       <h1>SousCard</h1>
-      <p class="lead">A digital recipe box for people who would rather cook than scroll.</p>
+      <p class="intro-text">A digital recipe box for people who would rather cook than scroll.</p>
       <p>Every recipe you save becomes the same clean card: ingredients first, method below, no life story and no pop-ups. Type a recipe, clip a link, photograph a recipe book, or import a PDF. All of it happens on your device.</p>
-      <div class="actions">
-        <a class="app-btn" href="https://play.google.com/store/apps/details?id=ca.crizzy.apps.souscard">Get it on Google Play</a>
-        <a class="app-btn" href="https://apps.apple.com/app/id6813494547">Download on the App Store</a>
+      <div class="button-row">
+        <a class="store-button" href="https://play.google.com/store/apps/details?id=ca.crizzy.apps.souscard">Get it on Google Play</a>
+        <a class="store-button" href="https://apps.apple.com/app/id6813494547">Download on the App Store</a>
       </div>
     </div>
-    <div class="gallery" data-platform="android">
-      <div class="platforms" role="group" aria-label="Platform" hidden>
-        <button type="button" data-pick="android" aria-pressed="true">Android</button>
-        <button type="button" data-pick="ios" aria-pressed="false">iOS</button>
+    <div class="screenshot-gallery" data-platform="android">
+      <div class="platform-switch" role="group" aria-label="Platform" hidden>
+        <button type="button" data-platform-choice="android" aria-pressed="true">Android</button>
+        <button type="button" data-platform-choice="ios" aria-pressed="false">iOS</button>
       </div>
-      <div class="phone"><img src="/assets/apps/souscard/android-deck.webp" alt="SousCard on Android: Your recipe box" width="560" height="996"></div>
-      <div class="pager" hidden>
-        <button type="button" data-step="-1" aria-label="Previous screenshot"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
-        <span class="dots">{% for shot in page.shots %}<button type="button" data-file="{{ shot.file }}" data-label="{{ shot.label }}" aria-label="Screenshot: {{ shot.label }}"></button>{% endfor %}</span>
-        <button type="button" data-step="1" aria-label="Next screenshot"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+      <div class="phone-frame"><img src="/assets/apps/souscard/android-recipe-box.webp" alt="SousCard on Android: Your recipe box" width="560" height="996"></div>
+      <div class="screenshot-controls" hidden>
+        <button type="button" data-step="-1" aria-label="Previous screenshot">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <span class="screenshot-dots">
+          {% for screenshot in page.screenshots %}
+          <button type="button" data-file="{{ screenshot.file }}" data-label="{{ screenshot.label }}" aria-label="Screenshot: {{ screenshot.label }}"></button>
+          {% endfor %}
+        </span>
+        <button type="button" data-step="1" aria-label="Next screenshot">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
       </div>
-      <p class="caption sr-only" aria-live="polite">Your recipe box</p>
+      <p class="screenshot-caption visually-hidden" aria-live="polite">Your recipe box</p>
     </div>
   </section>
-  <ul class="facts">
+  <ul class="app-facts">
     <li>No account, and no sign-up of any kind.</li>
     <li>No servers of ours. Scanning and text recognition run on your device.</li>
     <li>No ads and no advertising SDKs.</li>
@@ -48,4 +56,4 @@ shots:
   </ul>
 </div>
 </div>
-<script src="/assets/gallery.js?v={{ site.time | date: '%s' }}" defer></script>
+<script src="/assets/js/screenshot-gallery.js?v={{ site.time | date: '%s' }}" defer></script>

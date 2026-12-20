@@ -1,0 +1,199 @@
+/* Colours, fonts and the pieces every page shares.
+   The values come from the Forty to One design system. */
+
+:root {
+  --color-lake: #22475A; /* dark blue-green backgrounds */
+  --color-deep: #1D3A4A; /* main text, links and buttons */
+  --color-slate: #4E7486; /* secondary text */
+  --color-stone: #F7F5F0; /* page background, and text on lake */
+  --color-mist: #9DB4BC; /* small text and links on lake */
+  --color-amber-dark: #C6761E; /* the one highlighted word in the homepage headline */
+  --color-border: #DCD7CC; /* thin lines and card edges */
+  --color-white: #FFFFFF; /* cards and form fields */
+  --font-serif: Newsreader, Georgia, serif;
+  --font-sans: "Hanken Grotesk", system-ui, sans-serif;
+  --page-margin: 32px; /* space at the left and right edges of the page */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-stone);
+  color: var(--color-deep);
+  font: 400 16px/1.55 var(--font-sans);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(40px, 6vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: 28px;
+  line-height: 1.15;
+}
+
+h3 {
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+p {
+  margin: 0;
+}
+
+img,
+svg {
+  display: block;
+}
+
+a {
+  color: var(--color-deep);
+}
+
+a:hover {
+  color: var(--color-slate);
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+[id] {
+  scroll-margin-top: 24px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.page-width {
+  max-width: 1264px; /* 1200px of content plus the margins */
+  margin: 0 auto;
+  padding-left: var(--page-margin);
+  padding-right: var(--page-margin);
+}
+
+.eyebrow {
+  font: 600 12px/1.55 var(--font-sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-slate);
+}
+
+.secondary-text {
+  font-size: 15px;
+  color: var(--color-slate);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 8px;
+  background: var(--color-deep);
+  color: var(--color-stone);
+  padding: 12px 20px;
+  z-index: 1;
+}
+
+.skip-link:focus {
+  left: 8px;
+  color: var(--color-stone);
+}
+
+.button {
+  display: inline-block;
+  font: 600 16px/1.5 var(--font-sans);
+  background: var(--color-deep);
+  color: var(--color-stone);
+  border: 1px solid var(--color-deep);
+  border-radius: 2px;
+  padding: 13px 24px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--color-lake);
+  color: var(--color-stone);
+}
+
+.button.button-outline {
+  background: transparent;
+  color: var(--color-deep);
+}
+
+.button.button-outline:hover {
+  border-color: var(--color-slate);
+  color: var(--color-slate);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.button:focus-visible {
+  outline-color: var(--color-deep);
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.card {
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-white);
+}
+
+/* App pages are slightly narrower than the homepage. */
+[class^="app-"] .page-width {
+  max-width: 1164px;
+}
+
+/* Phones and small tablets */
+@media (max-width: 760px) {
+  :root {
+    --page-margin: 20px;
+  }
+}
+
+/* For people who ask their device for less movement */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

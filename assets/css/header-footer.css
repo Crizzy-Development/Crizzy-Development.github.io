@@ -1,0 +1,131 @@
+/* The site header and footer, and the smaller ones on app pages. */
+
+.site-header,
+.app-header {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-header .page-width {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 28px;
+  font-size: 15px;
+}
+
+.site-header nav a {
+  text-decoration: none;
+  padding: 8px 0;
+}
+
+.site-header nav .button {
+  font-size: 15px;
+  padding: 11px 20px;
+}
+
+.site-footer {
+  background: var(--color-lake);
+  color: var(--color-stone);
+}
+
+.site-footer a {
+  color: var(--color-mist);
+}
+
+.site-footer a:hover {
+  color: var(--color-stone);
+}
+
+.site-footer .page-width {
+  padding-top: 48px;
+  padding-bottom: 48px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-size: 14px;
+}
+
+.site-footer nav a {
+  padding: 4px 0;
+}
+
+.site-footer p {
+  font-size: 13px;
+  color: var(--color-mist);
+}
+
+.app-header {
+  font-size: 14px;
+}
+
+.app-header .page-width {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  color: var(--color-slate);
+}
+
+.breadcrumb span a {
+  color: var(--color-slate);
+}
+
+.app-header nav {
+  display: flex;
+  gap: 20px;
+}
+
+.app-header nav a {
+  padding: 8px 0;
+}
+
+.app-header [aria-current] {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.app-footer .page-width {
+  padding-top: 32px;
+  padding-bottom: 32px;
+  font-size: 13px;
+  gap: 16px;
+}
+
+.app-footer span + span {
+  color: var(--color-mist);
+}
+
+/* Phones and small tablets */
+@media (max-width: 760px) {
+  .site-header nav {
+    gap: 4px 20px;
+  }
+}

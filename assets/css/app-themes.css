@@ -1,0 +1,56 @@
+/* Each app's own colours and fonts. To restyle an app, change its values here;
+   its page, its homepage card and its privacy and support pages all follow. */
+
+.app-souscard {
+  /* From the SousCard app (SousCardColors.kt) */
+  --app-bg: #FBF6EF;
+  --app-text: #3A2E27;
+  --app-muted: #5C4E42;
+  --app-accent: #B54A29;
+  --app-card: #FFFFFF;
+  --app-border: #E5DFD6;
+  --app-on-accent: #FFFFFF;
+  --app-font-heading: system-ui, sans-serif;
+  --app-font-body: system-ui, sans-serif;
+}
+
+.app-inkfall {
+  /* For older browsers that do not know oklch() colours */
+  --app-bg: #130c06;
+  --app-text: #ece3d4;
+
+  /* From the Inkfall design system: Ink theme, Moss accent */
+  --app-bg: oklch(16% 0.015 60);
+  --app-text: oklch(92% 0.02 85);
+  --app-muted: oklch(78% 0.03 80);
+  --app-accent: oklch(58% 0.14 150);
+  --app-card: oklch(20% 0.02 60);
+  --app-border: oklch(25% 0.02 60);
+  --app-on-accent: oklch(10% 0.01 60);
+  --app-font-heading: Fraunces, Georgia, serif;
+  --app-font-body: "Public Sans", system-ui, sans-serif;
+}
+
+/* Inkfall's fonts */
+
+@font-face {
+  font-family: Fraunces;
+  src: url(/assets/apps/inkfall/Fraunces-latin-opsz.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Fraunces;
+  src: url(/assets/apps/inkfall/Fraunces-latin-opsz-Italic.woff2) format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Public Sans";
+  src: url(/assets/apps/inkfall/PublicSans-latin-wght.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}

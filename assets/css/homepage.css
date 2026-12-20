@@ -1,0 +1,326 @@
+/* The homepage, in the order its sections appear. */
+
+/* Headline and introduction */
+
+.homepage-hero {
+  padding-top: 120px;
+  padding-bottom: 104px;
+  display: flex;
+  align-items: center;
+  gap: 56px;
+}
+
+.homepage-hero > div {
+  flex: 1 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.homepage-hero > img {
+  flex: 0 1 360px;
+  min-width: 0;
+  width: 360px;
+  height: auto;
+}
+
+.highlight {
+  color: var(--color-amber-dark);
+}
+
+.intro-text {
+  font-size: 19px;
+  max-width: 560px;
+}
+
+/* The three service cards */
+
+.services {
+  padding-bottom: 120px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 24px;
+}
+
+.services .card {
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.services ul {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--color-slate);
+  font-size: 15px;
+}
+
+.services .card > a {
+  margin-top: auto;
+  font-weight: 600;
+}
+
+/* "Our name" */
+
+.our-name {
+  background: var(--color-lake);
+  color: var(--color-stone);
+}
+
+.our-name .page-width {
+  padding-top: 104px;
+  padding-bottom: 104px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 56px;
+}
+
+.our-name .page-width > div {
+  flex: 1 1 520px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.our-name .eyebrow {
+  color: var(--color-mist);
+}
+
+.our-name h2 {
+  font-size: clamp(32px, 4vw, 44px);
+  line-height: 1.1;
+}
+
+.our-name p:not(.eyebrow) {
+  font-size: 18px;
+  max-width: 620px;
+}
+
+/* The small label and heading that open a section */
+
+.section-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 640px;
+}
+
+.section-heading h2,
+.contact-section h2 {
+  font-size: clamp(32px, 4vw, 40px);
+  line-height: 1.1;
+}
+
+/* "How an engagement works" */
+
+.engagement-steps {
+  padding-top: 112px;
+  padding-bottom: 112px;
+}
+
+.engagement-steps ol {
+  list-style: none;
+  margin: 40px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 24px;
+}
+
+.engagement-steps li {
+  border-top: 1px solid var(--color-deep);
+  padding-top: 20px;
+}
+
+.engagement-steps h3,
+.app-card h3 {
+  line-height: 1.55;
+}
+
+.engagement-steps li p {
+  margin-top: 8px;
+  color: var(--color-slate);
+}
+
+/* "Our apps". The card colours come from app-themes.css. */
+
+.apps-section {
+  background: var(--color-white);
+  border: solid var(--color-border);
+  border-width: 1px 0;
+}
+
+.apps-section .page-width {
+  padding-top: 96px;
+  padding-bottom: 96px;
+}
+
+.app-card-grid {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 24px;
+}
+
+.app-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 32px;
+  border-radius: 6px;
+  border: 1px solid var(--app-border);
+  background: var(--app-bg);
+  color: var(--app-text);
+  text-decoration: none;
+  font-family: var(--app-font-body);
+}
+
+.app-card:hover {
+  color: var(--app-text);
+  border-color: var(--app-accent);
+}
+
+.app-card h3 {
+  font-family: var(--app-font-heading);
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.app-card .eyebrow,
+.app-card .app-card-link {
+  color: var(--app-accent);
+}
+
+.app-card .app-card-link {
+  margin-top: 8px;
+  font-weight: 600;
+}
+
+.apps-section-note {
+  margin-top: 32px;
+  font-size: 14px;
+  color: var(--color-slate);
+}
+
+/* "Start a conversation" */
+
+.contact-section {
+  padding-top: 112px;
+  padding-bottom: 112px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 56px;
+}
+
+.contact-section > div {
+  flex: 1 1 420px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-section > div p {
+  max-width: 460px;
+}
+
+.contact-section form {
+  flex: 1 1 460px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-section label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.contact-section input,
+.contact-section textarea {
+  font: 400 16px/1.5 var(--font-sans);
+  color: var(--color-deep);
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--color-slate);
+  border-radius: 2px;
+  background: var(--color-white);
+}
+
+.contact-section textarea {
+  resize: vertical;
+}
+
+.contact-section button {
+  align-self: flex-start;
+}
+
+/* A field people never see. Only spam bots fill it in, and the script ignores those. */
+.contact-section .spam-trap {
+  position: absolute;
+  left: -9999px;
+}
+
+.form-status:empty {
+  display: none;
+}
+
+/* Phones and small tablets */
+@media (max-width: 760px) {
+  .homepage-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: 56px;
+    padding-bottom: 72px;
+    gap: 40px;
+  }
+
+  .homepage-hero > div {
+    flex-basis: auto;
+  }
+
+  .homepage-hero > img {
+    flex: none;
+    width: min(240px, 70%);
+    align-self: center;
+  }
+
+  .services {
+    padding-bottom: 72px;
+  }
+
+  .services .card {
+    padding: 28px 24px;
+  }
+
+  .our-name .page-width,
+  .engagement-steps,
+  .apps-section .page-width,
+  .contact-section {
+    padding-top: 72px;
+    padding-bottom: 72px;
+  }
+
+  .our-name img {
+    width: 160px;
+    height: 160px;
+  }
+
+  .our-name .page-width {
+    gap: 32px;
+  }
+
+  .our-name .page-width > div,
+  .contact-section > div,
+  .contact-section form {
+    flex-basis: 100%;
+  }
+}

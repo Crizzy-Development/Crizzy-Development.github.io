@@ -11,6 +11,17 @@ Read `README.md` first. Commit locally only; Richard pushes.
 
 Consulting and building enquiries go to richard@fortytoone.ca.
 
+## Code rules
+
+The site must stay easy for a person to maintain: a moderately experienced web developer should
+be able to open it and understand it.
+
+- Names are whole words that say what a thing is: `contact-section`, not `cs` or `wrap2`.
+- One CSS declaration per line, in the file for that part of the site, in page order.
+- A comment explains why something is there when the code alone does not.
+- No frameworks, build tools or minified code. Plain HTML, CSS and JavaScript.
+- When a file or its purpose changes, update the tables in `README.md`.
+
 ## Layout rules
 
 - The look comes from the Forty to One design system: Stone and Lake grounds, Newsreader for

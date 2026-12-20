@@ -1,0 +1,299 @@
+/* An app's main page, such as /apps/souscard/. */
+
+/* The coloured panel */
+
+.app-panel {
+  margin-top: 40px;
+  background: var(--app-bg);
+  color: var(--app-text);
+  border: 1px solid var(--app-border);
+  border-radius: 20px;
+  padding: 72px 64px 64px;
+  font-family: var(--app-font-body);
+}
+
+.app-panel .eyebrow {
+  color: var(--app-accent);
+  font-family: var(--app-font-body);
+}
+
+.app-panel a:not(.store-button) {
+  color: inherit;
+}
+
+.app-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 48px;
+}
+
+.app-hero > div:first-child {
+  flex: 1 1 520px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.app-hero h1 {
+  font-family: var(--app-font-heading);
+  font-size: clamp(40px, 6vw, 56px);
+  font-weight: 600;
+}
+
+.app-hero .intro-text {
+  font-size: 20px;
+  max-width: 520px;
+}
+
+.app-hero p:not(.eyebrow):not(.intro-text):not(.screenshot-caption) {
+  max-width: 540px;
+  color: var(--app-muted);
+}
+
+.store-button {
+  font-weight: 600;
+  text-decoration: none;
+  background: var(--app-accent);
+  color: var(--app-on-accent);
+  padding: 14px 22px;
+  border-radius: 8px;
+}
+
+.store-button:hover {
+  color: var(--app-on-accent);
+  text-decoration: underline;
+}
+
+.store-button:focus-visible {
+  outline-color: var(--app-text);
+}
+
+/* The row of short facts */
+
+.app-facts {
+  list-style: none;
+  margin: 48px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: 16px;
+}
+
+.app-facts li {
+  background: var(--app-card);
+  border: 1px solid var(--app-border);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.app-note {
+  margin-top: 32px;
+  max-width: 760px;
+  font-size: 14px;
+  color: var(--app-muted);
+}
+
+/* SousCard's screenshot viewer, run by assets/js/screenshot-gallery.js */
+
+.screenshot-gallery {
+  flex: 0 1 300px;
+  max-width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.platform-switch {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--app-card);
+  border: 1px solid var(--app-border);
+}
+
+.platform-switch button {
+  font: 600 13px/1.4 var(--app-font-body);
+  min-height: 36px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--app-text);
+  cursor: pointer;
+}
+
+.platform-switch [aria-pressed=true] {
+  background: var(--app-accent);
+  color: var(--app-on-accent);
+}
+
+.phone-frame {
+  width: 280px;
+  max-width: 100%;
+  border: 10px solid #0E0C0B;
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--app-bg);
+}
+
+.screenshot-gallery[data-platform=ios] .phone-frame {
+  border-radius: 44px;
+}
+
+.phone-frame img {
+  width: 100%;
+  height: auto;
+}
+
+.screenshot-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.screenshot-controls > button {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--app-muted);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--app-text);
+  cursor: pointer;
+}
+
+.screenshot-dots {
+  display: flex;
+}
+
+.screenshot-dots button {
+  width: 24px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.screenshot-dots button::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--app-text);
+  opacity: 0.3;
+}
+
+.screenshot-dots [aria-current=true]::before {
+  background: var(--app-accent);
+  opacity: 1;
+}
+
+/* Inkfall's logo and the light that slowly grows and shrinks behind it */
+
+.logo-glow {
+  flex: 0 1 320px;
+  margin: 0 auto;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  isolation: isolate;
+}
+
+.logo-glow::before {
+  content: "";
+  position: absolute;
+  inset: -6%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, oklch(90% 0.025 85) 0%, oklch(80% 0.03 80 / 85%) 26%, oklch(50% 0.03 70 / 35%) 50%, transparent 70%);
+  animation: logo-glow 5s ease-in-out infinite;
+}
+
+.logo-glow img {
+  width: 46%;
+  height: auto;
+}
+
+@keyframes logo-glow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+/* The privacy and support cards below the panel */
+
+.app-links {
+  padding-top: 64px;
+  padding-bottom: 64px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 24px;
+}
+
+.app-links .card {
+  padding: 28px;
+  text-decoration: none;
+}
+
+.app-links .card:hover {
+  border-color: var(--color-slate);
+}
+
+.app-links h2 {
+  font-size: 24px;
+}
+
+.app-links .card p {
+  margin-top: 8px;
+  color: var(--color-slate);
+}
+
+.app-links .card .page-address {
+  font-size: 13px;
+}
+
+.app-links > p {
+  grid-column: 1 / -1;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+/* Phones and small tablets */
+@media (max-width: 760px) {
+  .app-hero > div:first-child {
+    flex-basis: 100%;
+  }
+
+  .app-panel {
+    margin-top: 20px;
+    padding: 40px 22px 28px;
+    border-radius: 16px;
+  }
+}
+
+/* For people who ask their device for less movement */
+@media (prefers-reduced-motion: reduce) {
+  .logo-glow::before {
+    animation: none;
+    opacity: 0.92;
+  }
+}

@@ -1,13 +1,21 @@
 <header class="app-header">
-  <div class="wrap">
-    <div class="crumb">
+  <div class="page-width">
+    <div class="breadcrumb">
       <a href="/" aria-label="Forty to One home"><img src="/assets/logos/wordmark-light.svg" alt="Forty to One" width="127" height="24"></a>
-      <span>/ {% if page.kind %}<a href="/apps/{{ page.app }}/">{{ app.name }}</a> / {% if page.kind == "privacy" %}Privacy{% else %}Support{% endif %}{% else %}<a href="/#our-apps">Apps</a> / {{ app.name }}{% endif %}</span>
+      {% if page.page_type == "privacy" %}
+      <span>/ <a href="/apps/{{ page.app }}/">{{ app.name }}</a> / Privacy</span>
+      {% elsif page.page_type == "support" %}
+      <span>/ <a href="/apps/{{ page.app }}/">{{ app.name }}</a> / Support</span>
+      {% else %}
+      <span>/ <a href="/#apps">Apps</a> / {{ app.name }}</span>
+      {% endif %}
     </div>
     <nav aria-label="{{ app.name }}">
-      {% if page.kind %}<a href="/apps/{{ page.app }}/">About {{ app.name }}</a>
-      {% endif %}      <a href="/apps/{{ page.app }}/privacy/"{% if page.kind == "privacy" %} aria-current="page"{% endif %}>Privacy</a>
-      <a href="/apps/{{ page.app }}/support/"{% if page.kind == "support" %} aria-current="page"{% endif %}>Support</a>
+      {% if page.page_type %}
+      <a href="/apps/{{ page.app }}/">About {{ app.name }}</a>
+      {% endif %}
+      <a href="/apps/{{ page.app }}/privacy/"{% if page.page_type == "privacy" %} aria-current="page"{% endif %}>Privacy</a>
+      <a href="/apps/{{ page.app }}/support/"{% if page.page_type == "support" %} aria-current="page"{% endif %}>Support</a>
     </nav>
   </div>
 </header>
