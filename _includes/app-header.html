@@ -2,11 +2,11 @@
   <div class="wrap">
     <div class="crumb">
       <a href="/" aria-label="Forty to One home"><img src="/assets/logos/wordmark-light.svg" alt="Forty to One" width="127" height="24"></a>
-      <span>/ {% if page.kind %}<a href="/apps/{{ page.app }}/">{{ app.name }}</a> / {{ page.title }}{% else %}<a href="/#our-apps">Apps</a> / {{ app.name }}{% endif %}</span>
+      <span>/ {% if page.kind %}<a href="/apps/{{ page.app }}/">{{ app.name }}</a> / {% if page.kind == "privacy" %}Privacy{% else %}Support{% endif %}{% else %}<a href="/#our-apps">Apps</a> / {{ app.name }}{% endif %}</span>
     </div>
     <nav aria-label="{{ app.name }}">
-      <a href="/apps/{{ page.app }}/"{% unless page.kind %} aria-current="page"{% endunless %}>About</a>
-      <a href="/apps/{{ page.app }}/privacy/"{% if page.kind == "privacy" %} aria-current="page"{% endif %}>Privacy</a>
+      {% if page.kind %}<a href="/apps/{{ page.app }}/">About {{ app.name }}</a>
+      {% endif %}      <a href="/apps/{{ page.app }}/privacy/"{% if page.kind == "privacy" %} aria-current="page"{% endif %}>Privacy</a>
       <a href="/apps/{{ page.app }}/support/"{% if page.kind == "support" %} aria-current="page"{% endif %}>Support</a>
     </nav>
   </div>

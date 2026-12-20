@@ -83,6 +83,7 @@ description: I help teams make clear product decisions, and I still build small 
         <span class="more">About Inkfall, privacy and support</span>
       </a>
     </div>
+    <p class="apps-note">Each app keeps its own look on its own pages, with its own privacy policy and support.</p>
   </div>
 </section>
 
@@ -97,11 +98,11 @@ description: I help teams make clear product decisions, and I still build small 
   {% if site.contact_form_url != "" %}<form id="contact-form" action="{{ site.contact_form_url }}" method="post">
     <label>Name<input type="text" name="name" autocomplete="name" maxlength="200" required></label>
     <label>Email<input type="email" name="email" autocomplete="email" maxlength="200" required></label>
-    <label>What can we help with?<textarea name="message" rows="5" maxlength="5000" required></textarea></label>
+    <label>What can we help with?<textarea name="message" rows="4" maxlength="5000" required></textarea></label>
     <label class="trap" aria-hidden="true">Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
     <button class="btn" type="submit">Send message</button>
     <p class="form-status" role="status"></p>
     <p class="quiet">See the <a href="/privacy/">site privacy page</a> for what happens to your message.</p>
   </form>
-  <script src="/assets/contact.js" defer></script>{% endif %}
+  <script src="/assets/contact.js?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
 </section>
